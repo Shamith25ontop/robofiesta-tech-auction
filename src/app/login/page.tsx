@@ -70,9 +70,9 @@ function LoginForm() {
             </div>
           </div>
 
-          {/* Role Switcher */}
-          <div className="mt-6 grid grid-cols-4 gap-1 rounded-lg bg-[#09090B] p-1 border border-[#24242A]">
-            {(['team', 'judge', 'host', 'admin'] as LoginRole[]).map((r) => (
+          {/* Role Switcher: Clean 2-Role Segmented Control */}
+          <div className="mt-6 grid grid-cols-2 gap-1 rounded-lg bg-[#09090B] p-1 border border-[#24242A]">
+            {(['team', 'admin'] as const).map((r) => (
               <button
                 key={r}
                 type="button"
@@ -80,30 +80,30 @@ function LoginForm() {
                   setRole(r);
                   setError('');
                 }}
-                className={`rounded-md py-1.5 text-xs capitalize transition-colors ${
+                className={`rounded-md py-2 text-xs font-medium capitalize transition-colors ${
                   role === r
-                    ? 'bg-[#E2D9C8] text-zinc-950 font-medium'
+                    ? 'bg-[#E2D9C8] text-zinc-950 font-semibold'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                {r}
+                {r === 'team' ? 'Team Access' : 'Organizer / Admin'}
               </button>
             ))}
           </div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            {role === 'team' || role === 'judge' ? (
+            {role === 'team' ? (
               <>
                 <div>
                   <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                    {role === 'team' ? 'Team Identifier (e.g. T01)' : 'Judge Identifier (e.g. J01)'}
+                    Team Identifier (e.g. T01)
                   </label>
                   <input
                     type="text"
                     required
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    placeholder={role === 'team' ? 'T01' : 'J01'}
+                    placeholder="T01"
                     className="w-full rounded-lg border border-[#24242A] bg-[#09090B] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none transition-colors"
                   />
                 </div>
@@ -125,7 +125,7 @@ function LoginForm() {
             ) : (
               <div>
                 <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                  {role === 'admin' ? 'Administrator Password' : 'Auctioneer Host Password'}
+                  Administrator Password
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-3 h-3.5 w-3.5 text-zinc-500" />
@@ -134,7 +134,7 @@ function LoginForm() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter password"
+                    placeholder="Enter admin password"
                     className="w-full rounded-lg border border-[#24242A] bg-[#09090B] pl-9 pr-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none transition-colors"
                   />
                 </div>
@@ -152,7 +152,7 @@ function LoginForm() {
               disabled={loading}
               className="w-full rounded-lg bg-[#E2D9C8] py-2.5 text-sm font-medium text-zinc-950 hover:bg-[#D5CBBA] disabled:opacity-50 transition-colors mt-2"
             >
-              {loading ? 'Authenticating...' : `Sign in as ${role.toUpperCase()}`}
+              {loading ? 'Authenticating...' : role === 'team' ? 'Sign in to Bidding Arena' : 'Enter Admin Console'}
             </button>
           </form>
         </div>
