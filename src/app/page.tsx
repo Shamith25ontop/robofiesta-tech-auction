@@ -134,11 +134,11 @@ export default function LandingPage() {
                 Live Projector Display
               </Link>
               <Link
-                href="/login?role=host"
+                href="/login?role=admin"
                 className="inline-flex items-center gap-2 rounded-lg border border-[#24242A] px-4 py-3 text-sm font-medium text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 transition-colors"
               >
                 <ShieldCheck className="h-4 w-4" />
-                Staff / Judge
+                Admin Console
               </Link>
             </div>
           </div>
