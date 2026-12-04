@@ -11,12 +11,18 @@ import {
   Monitor,
   ArrowRight,
   Check,
+  Gavel,
 } from 'lucide-react';
 import { SEED_TECHNOLOGIES } from '@/lib/catalog';
 import { formatCountdown } from '@/lib/format';
+import { AuctionBackdrop } from '@/components/AuctionBackdrop';
+import { InteractiveAuctionDemo } from '@/components/InteractiveAuctionDemo';
 
 export default function LandingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [inspectedTech, setInspectedTech] = useState<(typeof SEED_TECHNOLOGIES)[number] | null>(
+    SEED_TECHNOLOGIES[0]
+  );
   const [now, setNow] = useState(0);
   const [eventStartIso, setEventStartIso] = useState('2026-11-28T09:30:00+05:30');
   const [resultsPublished, setResultsPublished] = useState(false);
@@ -55,9 +61,11 @@ export default function LandingPage() {
   const msUntilStart = Math.max(0, new Date(eventStartIso).getTime() - now);
 
   return (
-    <div className="min-h-screen bg-[#060411] text-[#F4F4F8] selection:bg-[#48E5E2] selection:text-[#060411]">
+    <div className="relative min-h-screen text-[#F4F4F8] selection:bg-[#48E5E2] selection:text-[#060411]">
+      <AuctionBackdrop />
+
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#241D44] bg-[#060411]/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#241D44] bg-[#060411]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
           <Link href="/" className="flex items-center gap-3.5">
             <img
@@ -100,17 +108,13 @@ export default function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[#241D44]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(139,92,246,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(72,229,226,0.10),transparent_55%)]"
-        />
-        <div className="relative mx-auto max-w-6xl px-6 py-14 sm:py-20">
+      <section className="relative z-10 border-b border-[#241D44]">
+        <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E] px-3.5 py-1 text-xs text-[#B9B3D6]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E]/90 px-3.5 py-1 text-xs text-[#B9B3D6]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2] animate-pulse" />
                 RV Institute of Technology and Management · Bengaluru
               </div>
 
@@ -138,14 +142,14 @@ export default function LandingPage() {
                 </Link>
                 <Link
                   href="/screen"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#2D2454] bg-[#0E0B1E] px-4 py-3 text-sm font-medium text-[#E5E2F5] hover:border-[#48E5E2]/50 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#2D2454] bg-[#0E0B1E]/90 px-4 py-3 text-sm font-medium text-[#E5E2F5] hover:border-[#48E5E2]/50 hover:text-white transition-colors"
                 >
                   <Monitor className="h-4 w-4 text-[#48E5E2]" />
                   Live Projector Display
                 </Link>
                 <Link
                   href="/login?role=admin"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#241D44] bg-[#090616] px-4 py-3 text-sm font-medium text-[#9B95B8] hover:border-[#3D3170] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#241D44] bg-[#090616]/90 px-4 py-3 text-sm font-medium text-[#9B95B8] hover:border-[#3D3170] hover:text-white transition-colors"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   Admin Console
@@ -155,7 +159,7 @@ export default function LandingPage() {
 
             {/* Right Poster Artwork */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-[#2E2559] bg-[#0B081A] shadow-[0_24px_70px_-15px_rgba(72,229,226,0.18)]">
+              <div className="group relative w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-[#2E2559] bg-[#0B081A] shadow-[0_24px_70px_-15px_rgba(72,229,226,0.20)] transition-transform duration-300 hover:-translate-y-1">
                 <img
                   src="/images/tech-auction-hero.webp"
                   alt="TECH AUCTION — ROBOFIESTA 26' Official Artwork"
@@ -167,7 +171,7 @@ export default function LandingPage() {
 
           {/* Key Metrics */}
           <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Starting Wallet
               </p>
@@ -175,7 +179,7 @@ export default function LandingPage() {
                 10,000 DC
               </p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Prize Pool
               </p>
@@ -184,7 +188,7 @@ export default function LandingPage() {
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹3,000 1st · ₹1,000 2nd</p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Finalists
               </p>
@@ -193,7 +197,7 @@ export default function LandingPage() {
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹200 / team registration</p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 {msUntilStart > 0 ? 'Starts In' : 'Duration'}
               </p>
@@ -205,8 +209,11 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Interactive Live Auction & Envelope Preview */}
+      <InteractiveAuctionDemo />
+
       {/* 4-Round Format */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+      <section className="relative z-10 mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="max-w-xl">
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
             Event Format
@@ -241,7 +248,7 @@ export default function LandingPage() {
           ].map((r) => (
             <div
               key={r.title}
-              className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5"
+              className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-colors hover:border-[#48E5E2]/40"
             >
               <span className="text-[11px] font-semibold tracking-wide uppercase text-[#48E5E2]">
                 {r.step}
@@ -254,13 +261,13 @@ export default function LandingPage() {
       </section>
 
       {/* Judging & Rules */}
-      <section className="border-y border-[#241D44] bg-[#090617]">
+      <section className="relative z-10 border-y border-[#241D44] bg-[#090617]/90 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Judging Criteria (100 pts)
             </h2>
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-6 space-y-3">
               {[
                 { label: 'Effective Use of Purchased Technologies', pts: 40 },
                 { label: 'Innovation & Problem Solving', pts: 25 },
@@ -269,12 +276,20 @@ export default function LandingPage() {
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="flex items-center justify-between rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3"
+                  className="rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3 space-y-2"
                 >
-                  <span className="text-sm text-[#D8D4EB]">{c.label}</span>
-                  <span className="font-mono text-sm font-semibold text-[#48E5E2] tabular-nums">
-                    {c.pts} pts
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-[#D8D4EB]">{c.label}</span>
+                    <span className="font-mono text-sm font-semibold text-[#48E5E2] tabular-nums">
+                      {c.pts} pts
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1B1536]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#48E5E2] to-[#A855F7]"
+                      style={{ width: `${c.pts}%` }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -304,15 +319,15 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Technology Catalogue */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      {/* Interactive Technology Catalogue */}
+      <section className="relative z-10 mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Technology Catalogue ({SEED_TECHNOLOGIES.length})
             </h2>
             <p className="mt-1 text-sm text-[#9B95B8]">
-              Base opening bid 500 DC each. Additional lots may be inserted live by the admin.
+              Click any technology to inspect its lot details. Base opening bid 500 DC each.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -332,21 +347,56 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
-          {filteredTechs.map((tech) => (
-            <div
-              key={tech.name}
-              className="rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3"
-            >
-              <p className="text-sm font-medium text-[#F4F4F8]">{tech.name}</p>
-              <p className="mt-0.5 text-xs text-[#8C85AB]">{tech.category}</p>
+        {/* Lot Inspector Bar */}
+        {inspectedTech && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#48E5E2]/35 bg-[#0E0B22]/95 px-5 py-4 backdrop-blur-sm">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#3A2F6E] bg-[#161133] text-[#48E5E2]">
+                <Gavel className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-base font-semibold text-white">{inspectedTech.name}</span>
+                  <span className="rounded bg-[#181336] px-2 py-0.5 text-[11px] text-[#B9B3D6]">
+                    {inspectedTech.category}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-[#9B95B8]">{inspectedTech.description}</p>
+              </div>
             </div>
-          ))}
+            <div className="text-right">
+              <p className="text-[10px] uppercase tracking-wider text-[#8C85AB]">Opening Bid</p>
+              <p className="font-mono text-lg font-semibold text-[#48E5E2] tabular-nums">
+                {inspectedTech.base_price} DC
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+          {filteredTechs.map((tech) => {
+            const isSelected = inspectedTech?.name === tech.name;
+            return (
+              <button
+                key={tech.name}
+                type="button"
+                onClick={() => setInspectedTech(tech)}
+                className={`rounded-lg border px-4 py-3 text-left transition-all ${
+                  isSelected
+                    ? 'border-[#48E5E2]/60 bg-[#151130] shadow-[0_0_16px_-6px_rgba(72,229,226,0.35)]'
+                    : 'border-[#241D44] bg-[#0D0A1C]/90 hover:border-[#3A2F6E]'
+                }`}
+              >
+                <p className="text-sm font-medium text-[#F4F4F8]">{tech.name}</p>
+                <p className="mt-0.5 text-xs text-[#8C85AB]">{tech.category}</p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#241D44] bg-[#060411]">
+      <footer className="relative z-10 border-t border-[#241D44] bg-[#060411]/95">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
           <div>
             <img
