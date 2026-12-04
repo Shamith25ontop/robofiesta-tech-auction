@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  Gavel,
   Trophy,
   Clock,
   MapPin,
@@ -56,42 +55,42 @@ export default function LandingPage() {
   const msUntilStart = Math.max(0, new Date(eventStartIso).getTime() - now);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F4F4F6] selection:bg-[#E2D9C8] selection:text-zinc-950">
+    <div className="min-h-screen bg-[#060411] text-[#F4F4F8] selection:bg-[#48E5E2] selection:text-[#060411]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#24242A] bg-[#09090B]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#24242A] bg-[#121215] text-zinc-300">
-              <Gavel className="h-4 w-4" />
+      <header className="sticky top-0 z-30 border-b border-[#241D44] bg-[#060411]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+          <Link href="/" className="flex items-center gap-3.5">
+            <img
+              src="/images/robofiesta-logo.jpg"
+              alt="ROBOFIESTA 26'"
+              className="h-9 w-auto rounded-md border border-[#2D2454] object-cover"
+            />
+            <div className="hidden sm:block border-l border-[#241D44] pl-3.5">
+              <p className="text-sm font-semibold tracking-tight text-white">Tech Auction</p>
+              <p className="text-[11px] text-[#9B95B8]">Live Bidding Arena</p>
             </div>
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-zinc-400">
-                ROBOFIESTA
-              </p>
-              <p className="text-sm font-semibold tracking-tight text-[#F4F4F6]">Tech Auction</p>
-            </div>
-          </div>
+          </Link>
 
           <nav className="flex items-center gap-2.5">
             <Link
               href="/screen"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#24242A] bg-[#121215] px-3.5 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-600 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#241D44] bg-[#0E0B1E] px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/50 hover:text-white transition-colors"
             >
-              <Monitor className="h-3.5 w-3.5 text-zinc-400" />
+              <Monitor className="h-3.5 w-3.5 text-[#48E5E2]" />
               Projector
             </Link>
             {resultsPublished && (
               <Link
                 href="/results"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#24242A] bg-[#121215] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-600 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#241D44] bg-[#0E0B1E] px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/50 transition-colors"
               >
-                <Trophy className="h-3.5 w-3.5 text-zinc-400" />
+                <Trophy className="h-3.5 w-3.5 text-[#48E5E2]" />
                 Results
               </Link>
             )}
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#E2D9C8] px-4 py-2 text-xs font-medium text-zinc-950 hover:bg-[#D5CBBA] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#48E5E2] px-4 py-2 text-xs font-semibold text-[#060411] hover:bg-[#6BF0ED] transition-colors"
             >
               Team Login
               <ArrowRight className="h-3.5 w-3.5" />
@@ -101,75 +100,104 @@ export default function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative border-b border-[#24242A]">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#24242A] bg-[#121215] px-3 py-1 text-xs text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" />
-              RV Institute of Technology and Management · Bengaluru
-            </div>
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-              Live Technology <br />
-              <span className="text-[#E2D9C8]">Auction Platform</span>
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Qualify in the MCQ round, outbid competitor squads using{' '}
-              <span className="font-mono text-zinc-200 font-medium">10,000 Demi Cash</span>{' '}
-              to curate your stack, bid on blind Mystery Envelopes, and ship a functional MVP in 3 hours.
-            </p>
+      <section className="relative overflow-hidden border-b border-[#241D44]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(139,92,246,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(72,229,226,0.10),transparent_55%)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6 py-14 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            {/* Left Copy */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E] px-3.5 py-1 text-xs text-[#B9B3D6]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2]" />
+                RV Institute of Technology and Management · Bengaluru
+              </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E2D9C8] px-5 py-3 text-sm font-medium text-zinc-950 hover:bg-[#D5CBBA] transition-colors"
-              >
-                Enter Auction Arena
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/screen"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#24242A] bg-[#121215] px-4 py-3 text-sm font-medium text-zinc-300 hover:border-zinc-600 hover:text-white transition-colors"
-              >
-                <Monitor className="h-4 w-4 text-zinc-400" />
-                Live Projector Display
-              </Link>
-              <Link
-                href="/login?role=admin"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#24242A] px-4 py-3 text-sm font-medium text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 transition-colors"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                Admin Console
-              </Link>
+              <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                TECH <span className="text-[#48E5E2]">AUCTION</span>
+              </h1>
+              <p className="mt-2 text-lg font-medium text-[#C8C2E3] sm:text-xl">
+                Bid. Build. Win.
+              </p>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9B95B8]">
+                Qualify in the MCQ blitz, outbid rival squads using{' '}
+                <span className="font-mono font-semibold text-[#48E5E2]">10,000 Demi Cash</span>{' '}
+                to assemble your core stack, gamble on blind Mystery Envelopes, and ship a working
+                MVP in 3 hours.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#48E5E2] px-5 py-3 text-sm font-semibold text-[#060411] hover:bg-[#6BF0ED] transition-colors"
+                >
+                  Enter Auction Arena
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/screen"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#2D2454] bg-[#0E0B1E] px-4 py-3 text-sm font-medium text-[#E5E2F5] hover:border-[#48E5E2]/50 hover:text-white transition-colors"
+                >
+                  <Monitor className="h-4 w-4 text-[#48E5E2]" />
+                  Live Projector Display
+                </Link>
+                <Link
+                  href="/login?role=admin"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#241D44] bg-[#090616] px-4 py-3 text-sm font-medium text-[#9B95B8] hover:border-[#3D3170] hover:text-white transition-colors"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  Admin Console
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Poster Artwork */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-[#2E2559] bg-[#0B081A] shadow-[0_24px_70px_-15px_rgba(72,229,226,0.18)]">
+                <img
+                  src="/images/tech-auction-hero.webp"
+                  alt="TECH AUCTION — ROBOFIESTA 26' Official Artwork"
+                  className="block w-full h-auto object-cover"
+                />
+              </div>
             </div>
           </div>
 
           {/* Key Metrics */}
-          <div className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div className="rounded-xl border border-[#24242A] bg-[#121215] p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-500 font-medium">Starting Wallet</p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#E2D9C8] tabular-nums">
+          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+                Starting Wallet
+              </p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#48E5E2] tabular-nums">
                 10,000 DC
               </p>
             </div>
-            <div className="rounded-xl border border-[#24242A] bg-[#121215] p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-500 font-medium">Prize Pool</p>
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+                Prize Pool
+              </p>
               <p className="mt-2 font-mono text-2xl font-semibold text-white tabular-nums">
                 ₹4,000
               </p>
-              <p className="mt-0.5 text-xs text-zinc-500">₹3,000 1st · ₹1,000 2nd</p>
+              <p className="mt-0.5 text-xs text-[#8C85AB]">₹3,000 1st · ₹1,000 2nd</p>
             </div>
-            <div className="rounded-xl border border-[#24242A] bg-[#121215] p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-500 font-medium">Finalists</p>
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+                Finalists
+              </p>
               <p className="mt-2 font-mono text-2xl font-semibold text-white tabular-nums">
                 Top 12
               </p>
-              <p className="mt-0.5 text-xs text-zinc-500">₹200 / team registration</p>
+              <p className="mt-0.5 text-xs text-[#8C85AB]">₹200 / team registration</p>
             </div>
-            <div className="rounded-xl border border-[#24242A] bg-[#121215] p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-500 font-medium">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5">
+              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 {msUntilStart > 0 ? 'Starts In' : 'Duration'}
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-zinc-200 tabular-nums">
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#E5E2F5] tabular-nums">
                 {msUntilStart > 0 ? formatCountdown(msUntilStart) : '6 Hours'}
               </p>
             </div>
@@ -180,8 +208,12 @@ export default function LandingPage() {
       {/* 4-Round Format */}
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <div className="max-w-xl">
-          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">Event Format</h2>
-          <p className="mt-2 text-sm text-zinc-400">Four structured rounds across 6 hours of strategy and engineering.</p>
+          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+            Event Format
+          </h2>
+          <p className="mt-2 text-sm text-[#9B95B8]">
+            Four structured rounds across 6 hours of strategy and engineering.
+          </p>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -207,22 +239,27 @@ export default function LandingPage() {
               desc: '5-minute live pitch and execution demonstration per team. Scored out of 100 total points.',
             },
           ].map((r) => (
-            <div key={r.title} className="rounded-xl border border-[#24242A] bg-[#121215] p-5">
-              <span className="text-[11px] font-medium tracking-wide uppercase text-zinc-400">
+            <div
+              key={r.title}
+              className="rounded-xl border border-[#241D44] bg-[#0D0A1C] p-5"
+            >
+              <span className="text-[11px] font-semibold tracking-wide uppercase text-[#48E5E2]">
                 {r.step}
               </span>
               <h3 className="mt-3 text-base font-semibold text-white">{r.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{r.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#9B95B8]">{r.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Judging & Rules */}
-      <section className="border-y border-[#24242A] bg-[#0C0C0E]">
+      <section className="border-y border-[#241D44] bg-[#090617]">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">Judging Criteria (100 pts)</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Judging Criteria (100 pts)
+            </h2>
             <div className="mt-6 space-y-2.5">
               {[
                 { label: 'Effective Use of Purchased Technologies', pts: 40 },
@@ -232,10 +269,10 @@ export default function LandingPage() {
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="flex items-center justify-between rounded-lg border border-[#24242A] bg-[#121215] px-4 py-3"
+                  className="flex items-center justify-between rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3"
                 >
-                  <span className="text-sm text-zinc-300">{c.label}</span>
-                  <span className="font-mono text-sm font-semibold text-[#E2D9C8] tabular-nums">
+                  <span className="text-sm text-[#D8D4EB]">{c.label}</span>
+                  <span className="font-mono text-sm font-semibold text-[#48E5E2] tabular-nums">
                     {c.pts} pts
                   </span>
                 </div>
@@ -244,8 +281,10 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">Core Rules</h2>
-            <ul className="mt-6 space-y-3.5 text-sm text-zinc-400">
+            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Core Rules
+            </h2>
+            <ul className="mt-6 space-y-3.5 text-sm text-[#9B95B8]">
               {[
                 'Each qualifying team receives an initial grant of 10,000 Demi Cash (DC).',
                 'Technologies open at 500 DC with a minimum increment of 100 DC.',
@@ -254,7 +293,7 @@ export default function LandingPage() {
                 'Teams must strictly comply with any Mystery Envelope effects awarded to their stack.',
               ].map((rule) => (
                 <li key={rule} className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#24242A] text-zinc-400">
+                  <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#342B5E] text-[#48E5E2]">
                     <Check className="h-2.5 w-2.5" />
                   </div>
                   <span>{rule}</span>
@@ -272,8 +311,8 @@ export default function LandingPage() {
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Technology Catalogue ({SEED_TECHNOLOGIES.length})
             </h2>
-            <p className="mt-1 text-sm text-zinc-400">
-              Base opening bid 500 DC each. Additional lots may be inserted live by the host.
+            <p className="mt-1 text-sm text-[#9B95B8]">
+              Base opening bid 500 DC each. Additional lots may be inserted live by the admin.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -283,8 +322,8 @@ export default function LandingPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-md px-3 py-1.5 text-xs transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-[#E2D9C8] text-zinc-950 font-medium'
-                    : 'border border-[#24242A] bg-[#121215] text-zinc-400 hover:border-zinc-600 hover:text-white'
+                    ? 'bg-[#48E5E2] text-[#060411] font-semibold'
+                    : 'border border-[#241D44] bg-[#0D0A1C] text-[#9B95B8] hover:border-[#48E5E2]/40 hover:text-white'
                 }`}
               >
                 {cat}
@@ -297,39 +336,43 @@ export default function LandingPage() {
           {filteredTechs.map((tech) => (
             <div
               key={tech.name}
-              className="rounded-lg border border-[#24242A] bg-[#121215] px-4 py-3"
+              className="rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3"
             >
-              <p className="text-sm font-medium text-zinc-200">{tech.name}</p>
-              <p className="mt-0.5 text-xs text-zinc-500">{tech.category}</p>
+              <p className="text-sm font-medium text-[#F4F4F8]">{tech.name}</p>
+              <p className="mt-0.5 text-xs text-[#8C85AB]">{tech.category}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#24242A] bg-[#09090B]">
+      <footer className="border-t border-[#241D44] bg-[#060411]">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-zinc-400">
-              ROBOFIESTA × Tech Auction
-            </p>
-            <p className="mt-2 text-sm text-zinc-500 leading-relaxed">
-              Official live auction and rapid prototyping platform.
+            <img
+              src="/images/robofiesta-logo.jpg"
+              alt="ROBOFIESTA 26'"
+              className="h-10 w-auto rounded-md border border-[#2D2454] object-cover"
+            />
+            <p className="mt-3 text-sm text-[#8C85AB] leading-relaxed">
+              Tech Auction — Official live auction and rapid prototyping platform.
             </p>
           </div>
-          <div className="flex items-start gap-3 text-sm text-zinc-400">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
+          <div className="flex items-start gap-3 text-sm text-[#9B95B8]">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#48E5E2]" />
             <div>
-              <p className="font-medium text-zinc-300">Venue</p>
-              <p className="mt-0.5 text-zinc-500">First Floor Seminar Hall, RVITM, JP Nagar 8th Phase, Bengaluru</p>
+              <p className="font-medium text-white">Venue</p>
+              <p className="mt-0.5 text-[#8C85AB]">
+                First Floor Seminar Hall, RVITM, JP Nagar 8th Phase, Bengaluru
+              </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 text-sm text-zinc-400">
-            <Users className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
+          <div className="flex items-start gap-3 text-sm text-[#9B95B8]">
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#48E5E2]" />
             <div>
-              <p className="font-medium text-zinc-300">Coordinators & Timing</p>
-              <p className="mt-0.5 text-zinc-500 flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> 6-Hour Event · Registration ₹200/team
+              <p className="font-medium text-white">Coordinators & Timing</p>
+              <p className="mt-0.5 text-[#8C85AB] flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[#48E5E2]" /> 6-Hour Event · Registration ₹200/team
               </p>
             </div>
           </div>
