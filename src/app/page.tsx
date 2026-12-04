@@ -117,7 +117,7 @@ export default function LandingPage() {
             />
             <div className="hidden sm:flex items-center gap-3 border-l border-[#2D2454] pl-3.5">
               <img
-                src="/images/tech-auction-wordmark.png"
+                src="/images/tech-auction.gif"
                 alt="TECH AUCTION"
                 className="h-8 w-auto object-contain drop-shadow-[0_0_10px_rgba(72,229,226,0.35)]"
               />
@@ -164,9 +164,9 @@ export default function LandingPage() {
             <div className="lg:col-span-7">
               <h1 className="sr-only">TECH AUCTION</h1>
               <img
-                src="/images/tech-auction-wordmark.png"
+                src="/images/tech-auction.gif"
                 alt="TECH AUCTION"
-                className="w-[230px] sm:w-[290px] lg:w-[320px] h-auto object-contain drop-shadow-[0_0_28px_rgba(72,229,226,0.28)]"
+                className="w-[260px] sm:w-[320px] lg:w-[360px] h-auto object-contain drop-shadow-[0_0_28px_rgba(72,229,226,0.28)]"
               />
               <p className="mt-4 text-sm font-semibold tracking-[0.25em] uppercase text-[#C8C2E3]">
                 BID · BUILD · WIN
