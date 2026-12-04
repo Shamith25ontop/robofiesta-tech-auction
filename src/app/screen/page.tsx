@@ -2,7 +2,8 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Lock, Volume2, VolumeX, Trophy } from 'lucide-react';
+import Link from 'next/link';
+import { Lock, Volume2, VolumeX, Trophy, ArrowLeft } from 'lucide-react';
 import { useAuctionState } from '@/lib/useAuctionState';
 import { formatCountdown, formatDC, PHASE_LABELS } from '@/lib/format';
 import { ConnectionBadge } from '@/components/ConnectionBadge';
@@ -97,11 +98,11 @@ function ProjectorScreenInner() {
 
       {/* Compact Header */}
       <header className="relative z-10 shrink-0 flex items-center justify-between border-b border-[#241D44] bg-[#070415]/90 px-6 py-2.5 backdrop-blur-md">
-        <div className="flex items-center gap-3.5">
+        <Link href="/" className="flex items-center gap-3.5 group" title="Back to Overview">
           <img
             src="/images/robofiesta-logo.jpg"
             alt="ROBOFIESTA 26'"
-            className="h-8 w-auto rounded-md border border-[#3B2E6B] object-cover"
+            className="h-8 w-auto rounded-md border border-[#3B2E6B] object-cover group-hover:border-[#48E5E2]/60 transition-colors"
           />
           <div className="border-l border-[#2D2454] pl-3.5">
             <img
@@ -113,7 +114,7 @@ function ProjectorScreenInner() {
               className="h-7 w-auto object-contain drop-shadow-[0_0_10px_rgba(72,229,226,0.3)]"
             />
           </div>
-        </div>
+        </Link>
 
         <div className="flex items-center gap-3">
           <span className="rounded-full border border-[#2D2454] bg-[#0E0B22] px-3.5 py-1 text-xs font-medium text-[#D8D4EB]">
@@ -127,6 +128,14 @@ function ProjectorScreenInner() {
           >
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#241D44] bg-[#0E0B22] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#48E5E2]/50 hover:text-white transition-colors"
+            title="Exit Projector View"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Exit
+          </Link>
         </div>
       </header>
 
