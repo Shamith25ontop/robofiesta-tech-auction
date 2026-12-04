@@ -27,13 +27,13 @@ export function InteractivePosterCard() {
 
   return (
     <div
-      className="relative w-full max-w-[340px] sm:max-w-[380px] [perspective:1000px]"
+      className="relative h-[min(62vh,490px)] aspect-[724/1024] [perspective:1000px]"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onClick={triggerPulse}
     >
       <div
-        className={`relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 ease-out ${
+        className={`relative h-full w-full cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 ease-out ${
           gavelPulse
             ? 'border-[#48E5E2] scale-[0.98] shadow-[0_0_55px_-5px_rgba(72,229,226,0.55)]'
             : 'border-[#2E2559] shadow-[0_24px_70px_-15px_rgba(72,229,226,0.22)]'
@@ -46,7 +46,7 @@ export function InteractivePosterCard() {
         <img
           src="/images/tech-auction-hero.webp"
           alt="TECH AUCTION — ROBOFIESTA 26' Official Artwork"
-          className="block w-full h-auto object-cover select-none"
+          className="block h-full w-full object-contain select-none"
         />
 
         {/* Specular holographic glare */}
