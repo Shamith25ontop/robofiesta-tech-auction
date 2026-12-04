@@ -2,10 +2,11 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Gavel, Lock, Volume2, VolumeX, Trophy } from 'lucide-react';
+import { Lock, Volume2, VolumeX, Trophy } from 'lucide-react';
 import { useAuctionState } from '@/lib/useAuctionState';
 import { formatCountdown, formatDC, PHASE_LABELS } from '@/lib/format';
 import { ConnectionBadge } from '@/components/ConnectionBadge';
+import { AuctionBackdrop } from '@/components/AuctionBackdrop';
 import { playTone } from '@/lib/sound';
 import { LeaderboardEntry } from '@/lib/types';
 
@@ -79,7 +80,8 @@ function ProjectorScreenInner() {
     : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F4F4F6] select-none">
+    <div className="relative min-h-screen flex flex-col bg-[#060411] text-[#F4F4F6] select-none">
+      <AuctionBackdrop />
       {/* Full-screen Custom Announcement Overlay */}
       {st.broadcast_fullscreen && st.broadcast_message && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#09090B]/95 p-12 text-center backdrop-blur">
@@ -93,16 +95,19 @@ function ProjectorScreenInner() {
       )}
 
       {/* Header */}
-      <header className="flex items-center justify-between border-b border-[#24242A] px-10 py-5">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#24242A] bg-[#121215] text-zinc-300">
-            <Gavel className="h-4 w-4" />
-          </div>
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-400">
-              ROBOFIESTA
-            </p>
-            <p className="text-base font-semibold tracking-tight text-white">Tech Auction · Round 2</p>
+      <header className="relative z-10 flex items-center justify-between border-b border-[#241D44] bg-[#070415]/85 px-10 py-4 backdrop-blur-md">
+        <div className="flex items-center gap-4">
+          <img
+            src="/images/robofiesta-logo.jpg"
+            alt="ROBOFIESTA 26'"
+            className="h-10 w-auto rounded-md border border-[#3B2E6B] object-cover"
+          />
+          <div className="border-l border-[#2D2454] pl-4">
+            <img
+              src="/images/tech-auction-wordmark.png"
+              alt="TECH AUCTION"
+              className="h-8 w-auto object-contain"
+            />
           </div>
         </div>
 
@@ -129,18 +134,25 @@ function ProjectorScreenInner() {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 p-10">
+      <main className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 p-10">
         <div className={state.settings.show_balances_public ? 'lg:col-span-8 flex flex-col justify-center' : 'lg:col-span-12 flex flex-col justify-center'}>
           {/* PRE-EVENT */}
           {st.phase === 'pre_event' && (
             <div className="text-center space-y-6 max-w-3xl mx-auto">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9B95B8]">
                 RV Institute of Technology and Management · Bengaluru
               </p>
-              <h1 className="text-6xl sm:text-7xl font-semibold tracking-tight text-white">
-                Live Technology Auction
-              </h1>
-              <p className="text-xl text-zinc-400 font-normal">
+              <div className="flex justify-center py-2">
+                <img
+                  src="/images/tech-auction.gif"
+                  onError={(e) => {
+                    e.currentTarget.src = '/images/tech-auction-wordmark.png';
+                  }}
+                  alt="TECH AUCTION"
+                  className="max-h-[280px] w-auto object-contain drop-shadow-[0_0_36px_rgba(72,229,226,0.35)] animate-pulse"
+                />
+              </div>
+              <p className="text-xl text-[#C8C2E3] font-normal">
                 10,000 Demi Cash Starting Wallet · 40 Technologies · 4 Mystery Envelopes
               </p>
             </div>
