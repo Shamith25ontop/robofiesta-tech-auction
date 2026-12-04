@@ -103,24 +103,35 @@ export default function LandingPage() {
       <AuctionBackdrop />
 
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#241D44] bg-[#060411]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-          <Link href="/" className="flex items-center gap-3.5">
+      <header className="sticky top-0 z-30 border-b border-[#48E5E2]/20 bg-[#070415]/85 backdrop-blur-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(72,229,226,0.12),rgba(139,92,246,0.06)_50%,transparent_80%)]"
+        />
+        <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+          <Link href="/" className="flex items-center gap-3.5 group">
             <img
               src="/images/robofiesta-logo.jpg"
               alt="ROBOFIESTA 26'"
-              className="h-9 w-auto rounded-md border border-[#2D2454] object-cover"
+              className="h-9 w-auto rounded-md border border-[#3B2E6B] object-cover shadow-[0_0_16px_-4px_rgba(168,85,247,0.45)] transition-transform group-hover:scale-[1.02]"
             />
-            <div className="hidden sm:block border-l border-[#241D44] pl-3.5">
-              <p className="font-pixel text-base font-bold tracking-wide text-white">TECH AUCTION</p>
-              <p className="font-pixel-sm text-[10px] text-[#9B95B8]">LIVE BIDDING ARENA</p>
+            <div className="hidden sm:flex items-center gap-3 border-l border-[#2D2454] pl-3.5">
+              <img
+                src="/images/tech-auction-wordmark.png"
+                alt="TECH AUCTION"
+                className="h-8 w-auto object-contain drop-shadow-[0_0_10px_rgba(72,229,226,0.35)]"
+              />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#48E5E2]/30 bg-[#0E0B22] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#48E5E2]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2] animate-pulse" />
+                LIVE ARENA
+              </span>
             </div>
           </Link>
 
           <nav className="flex items-center gap-2.5">
             <Link
               href="/screen"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#241D44] bg-[#0E0B1E] px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/50 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2D2454] bg-[#0E0B22]/90 px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/60 hover:text-white hover:shadow-[0_0_16px_-6px_rgba(72,229,226,0.5)] transition-all"
             >
               <Monitor className="h-3.5 w-3.5 text-[#48E5E2]" />
               Projector
@@ -128,7 +139,7 @@ export default function LandingPage() {
             {resultsPublished && (
               <Link
                 href="/results"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#241D44] bg-[#0E0B1E] px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/50 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D2454] bg-[#0E0B22]/90 px-3.5 py-2 text-xs font-medium text-[#D8D4EB] hover:border-[#48E5E2]/60 transition-all"
               >
                 <Trophy className="h-3.5 w-3.5 text-[#48E5E2]" />
                 Results
@@ -136,7 +147,7 @@ export default function LandingPage() {
             )}
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#48E5E2] px-4 py-2 text-xs font-semibold text-[#060411] hover:bg-[#6BF0ED] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#48E5E2] px-4 py-2 text-xs font-semibold text-[#060411] shadow-[0_0_20px_-4px_rgba(72,229,226,0.55)] hover:bg-[#6BF0ED] active:scale-[0.98] transition-all"
             >
               Team Login
               <ArrowRight className="h-3.5 w-3.5" />
@@ -145,30 +156,33 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero */}
+      {/* Hero (fits complete poster above the fold without scrolling) */}
       <section className="relative z-10 border-b border-[#241D44]">
-        <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-6 py-6 sm:py-8 lg:py-10">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <h1 className="font-pixel text-4xl sm:text-5xl lg:text-[54px] tracking-wider text-[#F4EFE6] leading-[1.2]">
-                TECH <span className="mt-2 block text-[#48E5E2]">AUCTION</span>
-              </h1>
-              <p className="font-pixel-sm mt-4 text-xs tracking-widest text-[#C8C2E3] sm:text-sm">
+              <h1 className="sr-only">TECH AUCTION</h1>
+              <img
+                src="/images/tech-auction-wordmark.png"
+                alt="TECH AUCTION"
+                className="w-[230px] sm:w-[290px] lg:w-[320px] h-auto object-contain drop-shadow-[0_0_28px_rgba(72,229,226,0.28)]"
+              />
+              <p className="mt-4 text-sm font-semibold tracking-[0.25em] uppercase text-[#C8C2E3]">
                 BID · BUILD · WIN
               </p>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9B95B8]">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9B95B8]">
                 Qualify in the MCQ blitz, outbid rival squads using{' '}
                 <span className="font-mono font-semibold text-[#48E5E2]">10,000 Demi Cash</span>{' '}
                 to assemble your core stack, gamble on blind Mystery Envelopes, and ship a working
                 MVP in 3 hours.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#48E5E2] px-5 py-3 text-sm font-semibold text-[#060411] hover:bg-[#6BF0ED] active:scale-[0.98] transition-all"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#48E5E2] px-5 py-3 text-sm font-semibold text-[#060411] shadow-[0_0_24px_-4px_rgba(72,229,226,0.5)] hover:bg-[#6BF0ED] active:scale-[0.98] transition-all"
                 >
                   Enter Auction Arena
                   <ArrowRight className="h-4 w-4" />
@@ -190,14 +204,14 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Right Interactive 3D Poster Artwork */}
+            {/* Right Interactive Poster Artwork (100% visible above the fold) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <InteractivePosterCard />
             </div>
           </div>
 
           {/* Key Metrics */}
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
               <p className="font-pixel-sm text-[10px] uppercase tracking-wider text-[#8C85AB]">
                 Starting Wallet
