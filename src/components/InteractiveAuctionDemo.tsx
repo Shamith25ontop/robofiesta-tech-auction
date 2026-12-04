@@ -123,11 +123,11 @@ export function InteractiveAuctionDemo() {
     <section className="relative z-10 mx-auto max-w-6xl px-6 py-16">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#48E5E2]">
+          <p className="font-pixel-sm text-[10px] uppercase tracking-[0.2em] text-[#48E5E2]">
             Interactive Arena Preview
           </p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Experience How Live Bidding Works
+          <h2 className="font-pixel mt-1 text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            EXPERIENCE LIVE BIDDING
           </h2>
         </div>
         <p className="text-xs text-[#9B95B8]">
@@ -163,14 +163,14 @@ export function InteractiveAuctionDemo() {
               <span className="rounded border border-[#2D2454] bg-[#14102B] px-2.5 py-0.5 text-[11px] font-medium text-[#B9B3D6]">
                 {activeLot.category}
               </span>
-              <h3 className="mt-2.5 text-2xl font-bold text-white">{activeLot.name}</h3>
+              <h3 className="font-pixel mt-2.5 text-3xl font-bold text-white">{activeLot.name}</h3>
               <p className="mt-1 text-xs text-[#9B95B8]">{activeLot.desc}</p>
             </div>
 
             <div className="rounded-xl border border-[#241D44] bg-[#060411] px-4 py-2 text-center min-w-[88px]">
-              <p className="text-[10px] uppercase tracking-wider text-[#8C85AB]">Soft Close</p>
+              <p className="font-pixel-sm text-[9px] uppercase tracking-wider text-[#8C85AB]">Soft Close</p>
               <p
-                className={`font-mono text-2xl font-bold tabular-nums ${
+                className={`font-pixel text-2xl font-bold tabular-nums ${
                   timerSec <= 10 ? 'text-[#48E5E2]' : 'text-white'
                 }`}
               >
@@ -182,13 +182,13 @@ export function InteractiveAuctionDemo() {
           {/* Price + Leader */}
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-[#241D44] bg-[#060411] p-4">
-              <p className="text-[11px] uppercase tracking-wider text-[#8C85AB]">Current Bid</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-[#48E5E2] tabular-nums">
+              <p className="font-pixel-sm text-[9px] uppercase tracking-wider text-[#8C85AB]">Current Bid</p>
+              <p className="font-pixel mt-1 text-3xl font-bold text-[#48E5E2] tabular-nums">
                 {formatDC(bidPrice)}
               </p>
             </div>
             <div className="rounded-xl border border-[#241D44] bg-[#060411] p-4">
-              <p className="text-[11px] uppercase tracking-wider text-[#8C85AB]">Leading Squad</p>
+              <p className="font-pixel-sm text-[9px] uppercase tracking-wider text-[#8C85AB]">Leading Squad</p>
               <p className="mt-1 text-lg font-semibold text-white truncate">{leader}</p>
             </div>
           </div>
