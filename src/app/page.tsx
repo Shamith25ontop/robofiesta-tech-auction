@@ -17,9 +17,38 @@ import { SEED_TECHNOLOGIES } from '@/lib/catalog';
 import { formatCountdown } from '@/lib/format';
 import { AuctionBackdrop } from '@/components/AuctionBackdrop';
 import { InteractiveAuctionDemo } from '@/components/InteractiveAuctionDemo';
+import { InteractivePosterCard } from '@/components/InteractivePosterCard';
+
+const EVENT_ROUNDS = [
+  {
+    step: 'Round 1 · 1 hr',
+    title: 'Quiz Qualifier',
+    desc: 'Pen-and-paper + Mentimeter MCQ sprint. Top 12 teams qualify for the live auction arena.',
+    tip: 'Score high in MCQs to lock your Top-12 slot before the 10,000 DC wallets are distributed.',
+  },
+  {
+    step: 'Round 2 · 1 hr 30 min',
+    title: 'Live Tech Auction',
+    desc: 'Bid from 10,000 DC. Technologies open at 500 DC. 4 blind Mystery Envelopes drop unannounced.',
+    tip: 'Budget wisely — soft-close resets timers to 10s on late bids, and envelopes can swing your entire stack.',
+  },
+  {
+    step: 'Round 3 · 3 hrs',
+    title: 'MVP Build Sprint',
+    desc: 'Ship a working prototype using every purchased technology meaningfully, adhering to your envelope effect.',
+    tip: 'Every auctioned tech must be core to your architecture — peripheral/unused logos will lose 40% of judging points.',
+  },
+  {
+    step: 'Round 4 · 30 min',
+    title: 'Demo & Judging',
+    desc: '5-minute live pitch and execution demonstration per team. Scored out of 100 total points.',
+    tip: 'Demonstrate live working flows and highlight how each purchased tech & envelope shaped your build.',
+  },
+];
 
 export default function LandingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [activeRound, setActiveRound] = useState(1);
   const [inspectedTech, setInspectedTech] = useState<(typeof SEED_TECHNOLOGIES)[number] | null>(
     SEED_TECHNOLOGIES[0]
   );
@@ -56,6 +85,15 @@ export default function LandingPage() {
         ? SEED_TECHNOLOGIES
         : SEED_TECHNOLOGIES.filter((t) => t.category === selectedCategory),
     [selectedCategory]
+  );
+
+  const tickerItems = useMemo(
+    () => [
+      ...SEED_TECHNOLOGIES.slice(0, 12).map((t) => `${t.name.toUpperCase()} · ${t.base_price} DC`),
+      'MYSTERY ENVELOPE #1 · BLIND',
+      'SOFT CLOSE · +10S RESET',
+    ],
+    []
   );
 
   const msUntilStart = Math.max(0, new Date(eventStartIso).getTime() - now);
@@ -135,7 +173,7 @@ export default function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#48E5E2] px-5 py-3 text-sm font-semibold text-[#060411] hover:bg-[#6BF0ED] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#48E5E2] px-5 py-3 text-sm font-semibold text-[#060411] hover:bg-[#6BF0ED] active:scale-[0.98] transition-all"
                 >
                   Enter Auction Arena
                   <ArrowRight className="h-4 w-4" />
@@ -157,21 +195,15 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Right Poster Artwork */}
+            {/* Right Interactive 3D Poster Artwork */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="group relative w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-[#2E2559] bg-[#0B081A] shadow-[0_24px_70px_-15px_rgba(72,229,226,0.20)] transition-transform duration-300 hover:-translate-y-1">
-                <img
-                  src="/images/tech-auction-hero.webp"
-                  alt="TECH AUCTION — ROBOFIESTA 26' Official Artwork"
-                  className="block w-full h-auto object-cover"
-                />
-              </div>
+              <InteractivePosterCard />
             </div>
           </div>
 
           {/* Key Metrics */}
           <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Starting Wallet
               </p>
@@ -179,7 +211,7 @@ export default function LandingPage() {
                 10,000 DC
               </p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Prize Pool
               </p>
@@ -188,7 +220,7 @@ export default function LandingPage() {
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹3,000 1st · ₹1,000 2nd</p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 Finalists
               </p>
@@ -197,7 +229,7 @@ export default function LandingPage() {
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹200 / team registration</p>
             </div>
-            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm">
+            <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
               <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
                 {msUntilStart > 0 ? 'Starts In' : 'Duration'}
               </p>
@@ -209,54 +241,72 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Scrolling Tech Auction Ticker */}
+      <div className="relative z-10 overflow-hidden border-b border-[#241D44] bg-[#0A0718]/90 py-2.5">
+        <div className="animate-auction-marquee">
+          {[...tickerItems, ...tickerItems].map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              className="mx-5 inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#B9B3D6]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2]/70" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Interactive Live Auction & Envelope Preview */}
       <InteractiveAuctionDemo />
 
-      {/* 4-Round Format */}
+      {/* Interactive 4-Round Format */}
       <section className="relative z-10 mx-auto max-w-6xl px-6 py-12 sm:py-16">
-        <div className="max-w-xl">
-          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Event Format
-          </h2>
-          <p className="mt-2 text-sm text-[#9B95B8]">
-            Four structured rounds across 6 hours of strategy and engineering.
-          </p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Event Format
+            </h2>
+            <p className="mt-1 text-sm text-[#9B95B8]">
+              Click any round below to inspect strategy notes across the 6-hour competition.
+            </p>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              step: 'Round 1 · 1 hr',
-              title: 'Quiz Qualifier',
-              desc: 'Pen-and-paper + Mentimeter MCQ sprint. Top 12 teams qualify for the live auction arena.',
-            },
-            {
-              step: 'Round 2 · 1 hr 30 min',
-              title: 'Live Tech Auction',
-              desc: 'Bid from 10,000 DC. Technologies open at 500 DC. 4 blind Mystery Envelopes drop unannounced.',
-            },
-            {
-              step: 'Round 3 · 3 hrs',
-              title: 'MVP Build Sprint',
-              desc: 'Ship a working prototype using every purchased technology meaningfully, adhering to your envelope effect.',
-            },
-            {
-              step: 'Round 4 · 30 min',
-              title: 'Demo & Judging',
-              desc: '5-minute live pitch and execution demonstration per team. Scored out of 100 total points.',
-            },
-          ].map((r) => (
-            <div
-              key={r.title}
-              className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-colors hover:border-[#48E5E2]/40"
-            >
-              <span className="text-[11px] font-semibold tracking-wide uppercase text-[#48E5E2]">
-                {r.step}
-              </span>
-              <h3 className="mt-3 text-base font-semibold text-white">{r.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9B95B8]">{r.desc}</p>
-            </div>
-          ))}
+          {EVENT_ROUNDS.map((r, idx) => {
+            const isSelected = activeRound === idx;
+            return (
+              <button
+                key={r.title}
+                type="button"
+                onClick={() => setActiveRound(idx)}
+                className={`rounded-xl border p-5 text-left backdrop-blur-sm transition-all ${
+                  isSelected
+                    ? 'border-[#48E5E2]/70 bg-[#14102E] shadow-[0_0_24px_-8px_rgba(72,229,226,0.4)] -translate-y-0.5'
+                    : 'border-[#241D44] bg-[#0D0A1C]/90 hover:border-[#3A2F6E]'
+                }`}
+              >
+                <span className="text-[11px] font-semibold tracking-wide uppercase text-[#48E5E2]">
+                  {r.step}
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-white">{r.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9B95B8]">{r.desc}</p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Round Strategy Note */}
+        <div className="mt-4 rounded-xl border border-[#2D2454] bg-[#0D0A1C]/90 px-5 py-3.5 text-xs text-[#D8D4EB] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-semibold text-[#48E5E2] mr-2">
+              {EVENT_ROUNDS[activeRound].title} Strategy:
+            </span>
+            {EVENT_ROUNDS[activeRound].tip}
+          </div>
+          <span className="font-mono text-[11px] text-[#8C85AB]">
+            Stage {activeRound + 1} / {EVENT_ROUNDS.length}
+          </span>
         </div>
       </section>
 
@@ -276,7 +326,7 @@ export default function LandingPage() {
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3 space-y-2"
+                  className="rounded-lg border border-[#241D44] bg-[#0D0A1C] px-4 py-3 space-y-2 transition-colors hover:border-[#48E5E2]/40"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-[#D8D4EB]">{c.label}</span>
@@ -383,8 +433,8 @@ export default function LandingPage() {
                 onClick={() => setInspectedTech(tech)}
                 className={`rounded-lg border px-4 py-3 text-left transition-all ${
                   isSelected
-                    ? 'border-[#48E5E2]/60 bg-[#151130] shadow-[0_0_16px_-6px_rgba(72,229,226,0.35)]'
-                    : 'border-[#241D44] bg-[#0D0A1C]/90 hover:border-[#3A2F6E]'
+                    ? 'border-[#48E5E2]/60 bg-[#151130] shadow-[0_0_16px_-6px_rgba(72,229,226,0.35)] -translate-y-0.5'
+                    : 'border-[#241D44] bg-[#0D0A1C]/90 hover:border-[#3A2F6E] hover:-translate-y-0.5'
                 }`}
               >
                 <p className="text-sm font-medium text-[#F4F4F8]">{tech.name}</p>
