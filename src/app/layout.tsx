@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import {
   Geist,
   Geist_Mono,
-  Pixelify_Sans,
+  Press_Start_2P,
   Silkscreen,
   Chakra_Petch,
 } from 'next/font/google';
@@ -18,10 +18,10 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-const pixelify = Pixelify_Sans({
+const pressStart = Press_Start_2P({
   variable: '--font-pixel',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: '400',
 });
 
 const silkscreen = Silkscreen({
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${pixelify.variable} ${silkscreen.variable} ${chakraPetch.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pressStart.variable} ${silkscreen.variable} ${chakraPetch.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#09090B] text-zinc-100 selection:bg-[#48E5E2]/30 selection:text-white">
         {children}
