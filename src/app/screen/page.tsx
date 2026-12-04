@@ -388,32 +388,22 @@ function ProjectorScreenInner() {
               <span className="font-mono text-[10px] text-[#48E5E2]">LIVE WALLETS</span>
             </div>
             <div className="grid grid-cols-2 gap-2 flex-1 min-h-0 content-start">
-              {state.teams.map((t) => {
-                const isLeader = t.id === st.leading_team_id;
-                return (
-                  <div
-                    key={t.id}
-                    className={`flex flex-col justify-between rounded-xl border px-3 py-2.5 transition-colors ${
-                      isLeader
-                        ? 'border-[#48E5E2]/60 bg-[#141030]'
-                        : 'border-[#241D44] bg-[#060411]/90'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      {isLeader && (
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#48E5E2] animate-pulse" />
-                      )}
-                      <p className="truncate text-xs font-semibold text-white">{t.name}</p>
-                    </div>
-                    <div className="mt-1.5 flex items-baseline justify-between gap-1">
-                      <span className="text-[10px] text-[#8C85AB]">{t.tech_count} tech</span>
-                      <span className="font-mono text-xs font-bold text-[#48E5E2] tabular-nums">
-                        {formatDC(t.balance)}
-                      </span>
-                    </div>
+              {state.teams.map((t) => (
+                <div
+                  key={t.id}
+                  className="flex flex-col justify-between rounded-xl border border-[#241D44] bg-[#060411]/90 px-3 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-white">{t.name}</p>
                   </div>
-                );
-              })}
+                  <div className="mt-1.5 flex items-baseline justify-between gap-1">
+                    <span className="text-[10px] text-[#8C85AB]">{t.tech_count} tech</span>
+                    <span className="font-mono text-xs font-bold text-[#48E5E2] tabular-nums">
+                      {formatDC(t.balance)}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </aside>
         )}
