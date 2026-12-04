@@ -59,9 +59,9 @@ export function InteractivePosterCard() {
         />
 
         {/* Subtle interactive badge on bottom corner */}
-        <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#48E5E2]/40 bg-[#060411]/85 px-2.5 py-1 text-[10px] font-medium text-[#48E5E2] backdrop-blur-md">
+        <div className="font-pixel-sm absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#48E5E2]/45 bg-[#060411]/90 px-3 py-1 text-[10px] text-[#48E5E2] backdrop-blur-md">
           <Gavel className={`h-3 w-3 ${gavelPulse ? 'animate-bounce' : ''}`} />
-          {gavelPulse ? 'GOING ONCE!' : 'INTERACTIVE 3D'}
+          {gavelPulse ? 'GOING ONCE!' : 'TAP GAVEL'}
         </div>
       </div>
     </div>
