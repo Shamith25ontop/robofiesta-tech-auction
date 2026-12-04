@@ -90,13 +90,18 @@ export default function TeamDashboardPage() {
   }, [state, muted]);
 
   const myTeam = useMemo(
-    () => state?.teams.find((t) => t.id === session?.id) ?? null,
+    () =>
+      state?.teams.find(
+        (t) => t.id === session?.id || (session?.code && t.code === session.code)
+      ) ?? null,
     [state, session]
   );
 
+  const effectiveTeamId = myTeam?.id ?? session?.id;
+
   const myLots = useMemo(
-    () => (state?.lots ?? []).filter((l) => l.sold_to_team === session?.id && l.status === 'sold'),
-    [state, session]
+    () => (state?.lots ?? []).filter((l) => l.sold_to_team === effectiveTeamId && l.status === 'sold'),
+    [state, effectiveTeamId]
   );
 
   const myTechs = useMemo(() => myLots.filter((l) => l.type === 'tech'), [myLots]);
@@ -106,7 +111,7 @@ export default function TeamDashboardPage() {
   const lot = state?.current_lot ?? null;
   const settings = state?.settings;
 
-  const isLeading = Boolean(st?.leading_team_id && st.leading_team_id === session?.id);
+  const isLeading = Boolean(st?.leading_team_id && st.leading_team_id === effectiveTeamId);
   const leadingTeamName =
     state?.teams.find((t) => t.id === st?.leading_team_id)?.name ?? 'No bids yet';
 
