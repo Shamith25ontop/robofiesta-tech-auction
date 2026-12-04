@@ -126,7 +126,7 @@ export function InteractiveAuctionDemo() {
           <p className="font-pixel-sm text-[10px] uppercase tracking-[0.2em] text-[#48E5E2]">
             Interactive Arena Preview
           </p>
-          <h2 className="font-pixel mt-1 text-2xl font-bold tracking-wide text-white sm:text-3xl">
+          <h2 className="font-pixel mt-2 text-xl font-bold tracking-wide text-white sm:text-2xl">
             EXPERIENCE LIVE BIDDING
           </h2>
         </div>
