@@ -29,6 +29,7 @@ export default function TeamDashboardPage() {
 
   const [muted, setMuted] = useState(false);
   const [customAmount, setCustomAmount] = useState('');
+  const [pendingBidAmount, setPendingBidAmount] = useState<number | null>(null);
   const [bidFeedback, setBidFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [bidding, setBidding] = useState(false);
   const [activeTab, setActiveTab] = useState<'inventory' | 'bids' | 'queue' | 'teams'>('inventory');
@@ -148,6 +149,31 @@ export default function TeamDashboardPage() {
     return null;
   }, [st, lot, myTeam, settings, isLeading, minValidBid]);
 
+  // Clear pending bid confirmation if lot changes, bidding is disabled, or someone outbids the pending amount
+  useEffect(() => {
+    setPendingBidAmount(null);
+  }, [lot?.id, disabledReason]);
+
+  useEffect(() => {
+    if (pendingBidAmount !== null && pendingBidAmount < minValidBid) {
+      setPendingBidAmount(null);
+    }
+  }, [pendingBidAmount, minValidBid]);
+
+  function requestBidConfirmation(amount: number) {
+    if (!lot || bidding || disabledReason) return;
+    if (!Number.isFinite(amount) || amount < minValidBid) {
+      setBidFeedback({ type: 'err', text: `Minimum valid bid is ${formatDC(minValidBid)}` });
+      return;
+    }
+    if (myTeam && amount > myTeam.balance) {
+      setBidFeedback({ type: 'err', text: 'Insufficient Demi Cash for this bid' });
+      return;
+    }
+    setBidFeedback(null);
+    setPendingBidAmount(amount);
+  }
+
   async function placeBid(amount: number) {
     if (!lot || bidding || disabledReason) return;
     setBidding(true);
@@ -175,6 +201,7 @@ export default function TeamDashboardPage() {
     } catch {
       setBidFeedback({ type: 'err', text: 'Network error placing bid' });
     } finally {
+      setPendingBidAmount(null);
       setBidding(false);
     }
   }
@@ -371,55 +398,94 @@ export default function TeamDashboardPage() {
 
                 {/* Bidding Controls */}
                 <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    <button
-                      type="button"
-                      disabled={Boolean(disabledReason) || bidding}
-                      onClick={() => placeBid(minValidBid)}
-                      className="rounded-lg bg-[#E2D9C8] px-4 py-3 text-sm font-medium text-zinc-950 hover:bg-[#D5CBBA] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                    >
-                      Bid Min ({formatDC(minValidBid)})
-                    </button>
-                    {(settings?.quick_bid_increments ?? [100, 250, 500]).map((inc) => {
-                      const target =
-                        st.leading_team_id === null
-                          ? lot.base_price + inc
-                          : st.current_bid + inc;
-                      const tooHigh = (myTeam?.balance ?? 0) < target;
-                      return (
+                  {pendingBidAmount !== null ? (
+                    <div className="rounded-xl border border-[#E2D9C8]/40 bg-[#18181C] p-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs uppercase tracking-wider text-zinc-400">Confirm Bid</p>
+                          <p className="mt-0.5 text-sm text-white">
+                            Place <span className="font-mono font-semibold text-[#E2D9C8]">{formatDC(pendingBidAmount)}</span> on{' '}
+                            <span className="font-semibold">{lot.name}</span>?
+                          </p>
+                        </div>
+                        {myTeam && (
+                          <p className="text-xs text-zinc-400 font-mono tabular-nums">
+                            Balance if won: {formatDC(myTeam.balance - pendingBidAmount)}
+                          </p>
+                        )}
+                      </div>
+                      <div className="flex gap-2.5">
                         <button
-                          key={inc}
                           type="button"
-                          disabled={Boolean(disabledReason) || tooHigh || bidding}
-                          onClick={() => placeBid(target)}
-                          className="rounded-lg border border-[#24242A] bg-[#18181C] px-4 py-3 font-mono text-sm font-medium text-zinc-200 hover:border-zinc-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                          disabled={bidding}
+                          onClick={() => placeBid(pendingBidAmount)}
+                          className="flex-1 rounded-lg bg-[#E2D9C8] px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-[#D5CBBA] disabled:opacity-50 transition-colors"
                         >
-                          +{inc} ({formatDC(target)})
+                          {bidding ? 'Placing Bid...' : `Confirm ${formatDC(pendingBidAmount)}`}
                         </button>
-                      );
-                    })}
-                  </div>
+                        <button
+                          type="button"
+                          disabled={bidding}
+                          onClick={() => setPendingBidAmount(null)}
+                          className="rounded-lg border border-[#24242A] bg-[#09090B] px-5 py-2.5 text-sm font-medium text-zinc-300 hover:border-zinc-500 hover:text-white disabled:opacity-50 transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        <button
+                          type="button"
+                          disabled={Boolean(disabledReason) || bidding}
+                          onClick={() => requestBidConfirmation(minValidBid)}
+                          className="rounded-lg bg-[#E2D9C8] px-4 py-3 text-sm font-medium text-zinc-950 hover:bg-[#D5CBBA] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        >
+                          Bid Min ({formatDC(minValidBid)})
+                        </button>
+                        {(settings?.quick_bid_increments ?? [100, 250, 500]).map((inc) => {
+                          const target =
+                            st.leading_team_id === null
+                              ? lot.base_price + inc
+                              : st.current_bid + inc;
+                          const tooHigh = (myTeam?.balance ?? 0) < target;
+                          return (
+                            <button
+                              key={inc}
+                              type="button"
+                              disabled={Boolean(disabledReason) || tooHigh || bidding}
+                              onClick={() => requestBidConfirmation(target)}
+                              className="rounded-lg border border-[#24242A] bg-[#18181C] px-4 py-3 font-mono text-sm font-medium text-zinc-200 hover:border-zinc-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            >
+                              +{inc} ({formatDC(target)})
+                            </button>
+                          );
+                        })}
+                      </div>
 
-                  {/* Custom Amount */}
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      min={minValidBid}
-                      step={50}
-                      value={customAmount}
-                      onChange={(e) => setCustomAmount(e.target.value)}
-                      placeholder={`Custom bid (min ${minValidBid} DC)`}
-                      className="flex-1 rounded-lg border border-[#24242A] bg-[#09090B] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none transition-colors"
-                    />
-                    <button
-                      type="button"
-                      disabled={Boolean(disabledReason) || bidding || !customAmount}
-                      onClick={() => placeBid(Number(customAmount))}
-                      className="rounded-lg border border-[#24242A] bg-[#18181C] px-5 py-2.5 text-sm font-medium text-[#E2D9C8] hover:border-zinc-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                    >
-                      Place Custom Bid
-                    </button>
-                  </div>
+                      {/* Custom Amount */}
+                      <div className="flex gap-2">
+                        <input
+                          type="number"
+                          min={minValidBid}
+                          step={50}
+                          value={customAmount}
+                          onChange={(e) => setCustomAmount(e.target.value)}
+                          placeholder={`Custom bid (min ${minValidBid} DC)`}
+                          className="flex-1 rounded-lg border border-[#24242A] bg-[#09090B] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none transition-colors"
+                        />
+                        <button
+                          type="button"
+                          disabled={Boolean(disabledReason) || bidding || !customAmount}
+                          onClick={() => requestBidConfirmation(Number(customAmount))}
+                          className="rounded-lg border border-[#24242A] bg-[#18181C] px-5 py-2.5 text-sm font-medium text-[#E2D9C8] hover:border-zinc-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        >
+                          Place Custom Bid
+                        </button>
+                      </div>
+                    </>
+                  )}
 
                   {disabledReason && (
                     <p className="text-xs font-medium text-zinc-400">{disabledReason}</p>
