@@ -99,7 +99,7 @@ export default function LandingPage() {
   const msUntilStart = Math.max(0, new Date(eventStartIso).getTime() - now);
 
   return (
-    <div className="relative min-h-screen text-[#F4F4F8] selection:bg-[#48E5E2] selection:text-[#060411]">
+    <div className="font-cyber relative min-h-screen text-[#F4F4F8] selection:bg-[#48E5E2] selection:text-[#060411]">
       <AuctionBackdrop />
 
       {/* Top Navbar */}
@@ -112,8 +112,8 @@ export default function LandingPage() {
               className="h-9 w-auto rounded-md border border-[#2D2454] object-cover"
             />
             <div className="hidden sm:block border-l border-[#241D44] pl-3.5">
-              <p className="text-sm font-semibold tracking-tight text-white">Tech Auction</p>
-              <p className="text-[11px] text-[#9B95B8]">Live Bidding Arena</p>
+              <p className="font-pixel text-base font-bold tracking-wide text-white">TECH AUCTION</p>
+              <p className="font-pixel-sm text-[10px] text-[#9B95B8]">LIVE BIDDING ARENA</p>
             </div>
           </Link>
 
@@ -151,16 +151,16 @@ export default function LandingPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E]/90 px-3.5 py-1 text-xs text-[#B9B3D6]">
+              <div className="font-pixel-sm inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E]/90 px-3.5 py-1 text-[10px] text-[#B9B3D6]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2] animate-pulse" />
-                RV Institute of Technology and Management · Bengaluru
+                RVITM · BENGALURU
               </div>
 
-              <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                TECH <span className="text-[#48E5E2]">AUCTION</span>
+              <h1 className="font-pixel mt-6 text-5xl font-bold tracking-wider text-[#F4EFE6] sm:text-7xl leading-[0.95]">
+                TECH <span className="block text-[#48E5E2]">AUCTION</span>
               </h1>
-              <p className="mt-2 text-lg font-medium text-[#C8C2E3] sm:text-xl">
-                Bid. Build. Win.
+              <p className="font-pixel-sm mt-3 text-xs tracking-widest text-[#C8C2E3] sm:text-sm">
+                BID · BUILD · WIN
               </p>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9B95B8]">
@@ -204,36 +204,36 @@ export default function LandingPage() {
           {/* Key Metrics */}
           <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
-              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+              <p className="font-pixel-sm text-[10px] uppercase tracking-wider text-[#8C85AB]">
                 Starting Wallet
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#48E5E2] tabular-nums">
+              <p className="font-pixel mt-2 text-2xl sm:text-3xl font-bold text-[#48E5E2] tabular-nums">
                 10,000 DC
               </p>
             </div>
             <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
-              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+              <p className="font-pixel-sm text-[10px] uppercase tracking-wider text-[#8C85AB]">
                 Prize Pool
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-white tabular-nums">
+              <p className="font-pixel mt-2 text-2xl sm:text-3xl font-bold text-white tabular-nums">
                 ₹4,000
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹3,000 1st · ₹1,000 2nd</p>
             </div>
             <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
-              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+              <p className="font-pixel-sm text-[10px] uppercase tracking-wider text-[#8C85AB]">
                 Finalists
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-white tabular-nums">
+              <p className="font-pixel mt-2 text-2xl sm:text-3xl font-bold text-white tabular-nums">
                 Top 12
               </p>
               <p className="mt-0.5 text-xs text-[#8C85AB]">₹200 / team registration</p>
             </div>
             <div className="rounded-xl border border-[#241D44] bg-[#0D0A1C]/90 p-5 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48E5E2]/45">
-              <p className="text-xs uppercase tracking-wider text-[#8C85AB] font-medium">
+              <p className="font-pixel-sm text-[10px] uppercase tracking-wider text-[#8C85AB]">
                 {msUntilStart > 0 ? 'Starts In' : 'Duration'}
               </p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#E5E2F5] tabular-nums">
+              <p className="font-pixel mt-2 text-2xl sm:text-3xl font-bold text-[#E5E2F5] tabular-nums">
                 {msUntilStart > 0 ? formatCountdown(msUntilStart) : '6 Hours'}
               </p>
             </div>
@@ -263,8 +263,8 @@ export default function LandingPage() {
       <section className="relative z-10 mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Event Format
+            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+              EVENT FORMAT
             </h2>
             <p className="mt-1 text-sm text-[#9B95B8]">
               Click any round below to inspect strategy notes across the 6-hour competition.
@@ -286,10 +286,10 @@ export default function LandingPage() {
                     : 'border-[#241D44] bg-[#0D0A1C]/90 hover:border-[#3A2F6E]'
                 }`}
               >
-                <span className="text-[11px] font-semibold tracking-wide uppercase text-[#48E5E2]">
+                <span className="font-pixel-sm text-[10px] tracking-wide uppercase text-[#48E5E2]">
                   {r.step}
                 </span>
-                <h3 className="mt-3 text-base font-semibold text-white">{r.title}</h3>
+                <h3 className="font-pixel mt-3 text-lg font-bold text-white">{r.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#9B95B8]">{r.desc}</p>
               </button>
             );
@@ -314,8 +314,8 @@ export default function LandingPage() {
       <section className="relative z-10 border-y border-[#241D44] bg-[#090617]/90 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Judging Criteria (100 pts)
+            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+              JUDGING CRITERIA (100 PTS)
             </h2>
             <div className="mt-6 space-y-3">
               {[
@@ -346,8 +346,8 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Core Rules
+            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+              CORE RULES
             </h2>
             <ul className="mt-6 space-y-3.5 text-sm text-[#9B95B8]">
               {[
@@ -373,8 +373,8 @@ export default function LandingPage() {
       <section className="relative z-10 mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Technology Catalogue ({SEED_TECHNOLOGIES.length})
+            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+              TECHNOLOGY CATALOGUE ({SEED_TECHNOLOGIES.length})
             </h2>
             <p className="mt-1 text-sm text-[#9B95B8]">
               Click any technology to inspect its lot details. Base opening bid 500 DC each.
