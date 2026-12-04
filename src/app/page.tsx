@@ -151,15 +151,10 @@ export default function LandingPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <div className="font-pixel-sm inline-flex items-center gap-2 rounded-full border border-[#2D2454] bg-[#0E0B1E]/90 px-3.5 py-1 text-[10px] text-[#B9B3D6]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2] animate-pulse" />
-                RVITM · BENGALURU
-              </div>
-
-              <h1 className="font-pixel mt-6 text-5xl font-bold tracking-wider text-[#F4EFE6] sm:text-7xl leading-[0.95]">
-                TECH <span className="block text-[#48E5E2]">AUCTION</span>
+              <h1 className="font-pixel text-4xl sm:text-5xl lg:text-[54px] tracking-wider text-[#F4EFE6] leading-[1.2]">
+                TECH <span className="mt-2 block text-[#48E5E2]">AUCTION</span>
               </h1>
-              <p className="font-pixel-sm mt-3 text-xs tracking-widest text-[#C8C2E3] sm:text-sm">
+              <p className="font-pixel-sm mt-4 text-xs tracking-widest text-[#C8C2E3] sm:text-sm">
                 BID · BUILD · WIN
               </p>
 
@@ -263,7 +258,7 @@ export default function LandingPage() {
       <section className="relative z-10 mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            <h2 className="font-pixel text-xl font-bold tracking-wide text-white sm:text-2xl">
               EVENT FORMAT
             </h2>
             <p className="mt-1 text-sm text-[#9B95B8]">
@@ -314,7 +309,7 @@ export default function LandingPage() {
       <section className="relative z-10 border-y border-[#241D44] bg-[#090617]/90 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
-            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            <h2 className="font-pixel text-xl font-bold tracking-wide text-white sm:text-2xl">
               JUDGING CRITERIA (100 PTS)
             </h2>
             <div className="mt-6 space-y-3">
@@ -346,7 +341,7 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            <h2 className="font-pixel text-xl font-bold tracking-wide text-white sm:text-2xl">
               CORE RULES
             </h2>
             <ul className="mt-6 space-y-3.5 text-sm text-[#9B95B8]">
@@ -373,7 +368,7 @@ export default function LandingPage() {
       <section className="relative z-10 mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-pixel text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            <h2 className="font-pixel text-xl font-bold tracking-wide text-white sm:text-2xl">
               TECHNOLOGY CATALOGUE ({SEED_TECHNOLOGIES.length})
             </h2>
             <p className="mt-1 text-sm text-[#9B95B8]">
