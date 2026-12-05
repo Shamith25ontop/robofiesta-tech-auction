@@ -79,6 +79,7 @@ export default function AdminConsolePage() {
   const [qsLotId, setQsLotId] = useState('');
   const [qsTeamId, setQsTeamId] = useState('');
   const [qsPrice, setQsPrice] = useState('500');
+  const [queueSearch, setQueueSearch] = useState('');
 
   // Lots CRUD
   const [showAddLot, setShowAddLot] = useState(false);
@@ -428,7 +429,98 @@ export default function AdminConsolePage() {
 
         {/* TAB B: LIVE AUCTION */}
         {tab === 'auction' && (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-6">
+            {/* Prominent Live Lot Spotlight */}
+            <div
+              className={`rounded-2xl border p-5 sm:p-6 ${
+                lot
+                  ? 'border-[#48E5E2]/50 bg-[#0D111A]'
+                  : 'border-zinc-800 bg-zinc-900/60'
+              }`}
+            >
+              {lot ? (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#48E5E2]/40 bg-[#48E5E2]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#48E5E2]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#48E5E2] animate-pulse" />
+                        {st.status === 'going_once'
+                          ? 'Going Once'
+                          : st.status === 'going_twice'
+                          ? 'Going Twice'
+                          : st.status === 'paused'
+                          ? 'Paused'
+                          : st.status === 'closing'
+                          ? 'Sold'
+                          : 'Currently Auctioning'}
+                      </span>
+                      <span className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
+                        {lot.type === 'envelope' ? 'Mystery Envelope' : lot.category}
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                      {lot.name}
+                    </h2>
+                    {lot.description && (
+                      <p className="text-xs text-zinc-400 max-w-2xl">{lot.description}</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-left min-w-[130px]">
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        {st.leading_team_id ? 'Current Bid' : 'Opening Bid'}
+                      </p>
+                      <p className="font-mono text-xl font-bold text-[#E2D9C8] tabular-nums">
+                        {formatDC(st.current_bid)}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-left min-w-[140px]">
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        Leading Team
+                      </p>
+                      <p className="text-sm font-semibold text-white truncate">
+                        {extra.teams.find((t) => t.id === st.leading_team_id)?.name || 'No bids yet'}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-center min-w-[90px]">
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">Timer</p>
+                      <p
+                        className={`font-mono text-xl font-bold tabular-nums ${
+                          lotRemainingMs > 0 && lotRemainingMs <= 10000
+                            ? 'text-rose-400'
+                            : 'text-[#48E5E2]'
+                        }`}
+                      >
+                        {formatCountdown(lotRemainingMs)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                      Live Stage Idle
+                    </p>
+                    <h2 className="mt-1 text-lg font-bold text-white">
+                      No technology is currently being auctioned
+                    </h2>
+                    <p className="text-xs text-zinc-400">
+                      Click Start Next Lot below or choose any technology from the queue to put it live immediately.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => callHost('start_next_lot')}
+                    className="rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-zinc-950 hover:bg-amber-400"
+                  >
+                    Start Next Lot
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-4">
               <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
                 Auctioneer Controls
@@ -542,6 +634,127 @@ export default function AdminConsolePage() {
               >
                 Execute Quick Sell
               </button>
+            </div>
+            </div>
+
+            {/* Auction Queue Order & Quick Pick */}
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
+                    Auction Queue & Order ({extra.lots.filter((l) => l.status === 'queued' || l.status === 'unsold').length} remaining)
+                  </h2>
+                  <p className="text-xs text-zinc-400">
+                    Reorder technologies with the arrows, pin one as Next, or click Auction Now to put it live immediately.
+                  </p>
+                </div>
+                <input
+                  type="text"
+                  value={queueSearch}
+                  onChange={(e) => setQueueSearch(e.target.value)}
+                  placeholder="Search technology..."
+                  className="rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-xs text-white placeholder:text-zinc-500 w-full sm:w-64"
+                />
+              </div>
+
+              <div className="max-h-96 overflow-y-auto divide-y divide-zinc-800/70 rounded-xl border border-zinc-800 bg-zinc-950/60">
+                {(() => {
+                  const orderedAll = extra.lots;
+                  const upcoming = orderedAll.filter(
+                    (l) =>
+                      (l.status === 'queued' || l.status === 'unsold') &&
+                      (!queueSearch.trim() ||
+                        l.name.toLowerCase().includes(queueSearch.trim().toLowerCase()) ||
+                        l.category.toLowerCase().includes(queueSearch.trim().toLowerCase()))
+                  );
+                  if (upcoming.length === 0) {
+                    return (
+                      <p className="p-4 text-xs text-zinc-500">
+                        No matching queued or unsold technologies.
+                      </p>
+                    );
+                  }
+                  return upcoming.map((l, idx) => {
+                    const globalIdx = orderedAll.findIndex((x) => x.id === l.id);
+                    const firstQueuedIdx = orderedAll.findIndex((x) => x.status === 'queued');
+                    return (
+                      <div
+                        key={l.id}
+                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs hover:bg-zinc-900/60"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="font-mono text-[11px] text-zinc-500 w-7">
+                            #{idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-white truncate">
+                              {l.name}{' '}
+                              {l.status === 'unsold' && (
+                                <span className="ml-1.5 rounded bg-rose-500/15 px-1.5 py-0.5 text-[10px] text-rose-300">
+                                  unsold
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-[11px] text-zinc-500">
+                              {l.type === 'envelope' ? 'Mystery Envelope' : l.category} · Base{' '}
+                              {formatDC(l.base_price)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            onClick={() => {
+                              if (globalIdx <= 0) return;
+                              const ids = orderedAll.map((x) => x.id);
+                              [ids[globalIdx - 1], ids[globalIdx]] = [ids[globalIdx], ids[globalIdx - 1]];
+                              callAdmin('reorder_lots', { ordered_ids: ids });
+                            }}
+                            disabled={globalIdx <= 0}
+                            className="rounded border border-zinc-700 p-1.5 text-zinc-400 hover:text-white disabled:opacity-30"
+                            title="Move up in order"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            onClick={() => {
+                              if (globalIdx >= orderedAll.length - 1) return;
+                              const ids = orderedAll.map((x) => x.id);
+                              [ids[globalIdx + 1], ids[globalIdx]] = [ids[globalIdx], ids[globalIdx + 1]];
+                              callAdmin('reorder_lots', { ordered_ids: ids });
+                            }}
+                            disabled={globalIdx >= orderedAll.length - 1}
+                            className="rounded border border-zinc-700 p-1.5 text-zinc-400 hover:text-white disabled:opacity-30"
+                            title="Move down in order"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" />
+                          </button>
+                          {l.status === 'queued' && firstQueuedIdx !== -1 && globalIdx !== firstQueuedIdx && (
+                            <button
+                              onClick={() => {
+                                const ids = orderedAll.map((x) => x.id).filter((id) => id !== l.id);
+                                const insertAt = firstQueuedIdx > globalIdx ? firstQueuedIdx - 1 : firstQueuedIdx;
+                                ids.splice(insertAt, 0, l.id);
+                                callAdmin('reorder_lots', { ordered_ids: ids });
+                              }}
+                              className="rounded border border-zinc-700 px-2.5 py-1 text-[11px] font-medium text-zinc-200 hover:border-zinc-500"
+                              title="Make this the next lot"
+                            >
+                              Move to Next
+                            </button>
+                          )}
+                          <button
+                            onClick={() => callHost('start_lot', { lot_id: l.id })}
+                            className="rounded bg-[#48E5E2] px-3 py-1 text-[11px] font-semibold text-[#060411] hover:bg-[#6BF0ED]"
+                          >
+                            Auction Now
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  });
+                })()}
+              </div>
             </div>
           </div>
         )}
