@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getSession } from '@/lib/auth';
-import { getDbReadOnly, placeBidInternal, withLock } from '@/lib/local-store';
+import { getDbAsync, placeBidInternal, withLock } from '@/lib/local-store';
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized role for bidding' }, { status: 403 });
     }
 
-    const db = getDbReadOnly();
+    const db = await getDbAsync();
     const maxRate = db.settings.max_bid_rate_per_sec || 5;
     if (session.role === 'team' && !checkRateLimit(`bid:${targetTeamId}`, maxRate, 1000)) {
       return NextResponse.json({ error: 'Bidding too fast — please wait a moment' }, { status: 429 });
