@@ -7,7 +7,7 @@ import {
   computeTeamBalance,
   createSeededDatabase,
   createSnapshotInternal,
-  getDbReadOnly,
+  getDbAsync,
   LocalDatabase,
   placeBidInternal,
   startLotInternal,
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
   }
 
-  const db = getDbReadOnly();
+  const db = await getDbAsync();
   const mode = req.nextUrl.searchParams.get('mode');
 
   if (mode === 'export') {
@@ -362,13 +362,44 @@ export async function POST(req: NextRequest) {
         case 'update_team': {
           const team = db.teams.find((t) => t.id === body.team_id);
           if (!team) return { ok: false, error: 'Team not found' };
-          if (body.name !== undefined) team.name = String(body.name);
+          if (body.code !== undefined) {
+            const nextCode = String(body.code).trim().toUpperCase();
+            if (!nextCode) return { ok: false, error: 'Team code cannot be empty' };
+            if (db.teams.some((t) => t.id !== team.id && t.code.toUpperCase() === nextCode)) {
+              return { ok: false, error: `Team code ${nextCode} already exists` };
+            }
+            team.code = nextCode;
+          }
+          if (body.name !== undefined) {
+            const nextName = String(body.name).trim();
+            if (!nextName) return { ok: false, error: 'Team name cannot be empty' };
+            team.name = nextName;
+          }
           if (body.status !== undefined) team.status = body.status === 'disabled' ? 'disabled' : 'active';
           if (body.allow_multi_device !== undefined) team.allow_multi_device = Boolean(body.allow_multi_device);
           if (body.leader_name !== undefined) team.leader_name = String(body.leader_name);
           if (body.members !== undefined) team.members = String(body.members);
           st.version++;
-          addAudit(db, actor, 'update_team', { team_id: team.id });
+          addAudit(db, actor, 'update_team', { team_id: team.id, code: team.code, name: team.name });
+          return { ok: true };
+        }
+
+        case 'delete_team': {
+          const teamIdx = db.teams.findIndex((t) => t.id === body.team_id);
+          if (teamIdx === -1) return { ok: false, error: 'Team not found' };
+          const team = db.teams[teamIdx];
+          if (st.leading_team_id === team.id) {
+            return { ok: false, error: 'Cannot delete team while it is leading the current lot' };
+          }
+          if (db.lots.some((l) => l.sold_to_team === team.id)) {
+            return { ok: false, error: 'Cannot delete team that owns sold lots — disable it or undo sales first' };
+          }
+          db.teams.splice(teamIdx, 1);
+          db.bids = db.bids.filter((b) => b.team_id !== team.id);
+          db.ledger = db.ledger.filter((l) => l.team_id !== team.id);
+          db.submissions = db.submissions.filter((s) => s.team_id !== team.id);
+          st.version++;
+          addAudit(db, actor, 'delete_team', { team_id: team.id, code: team.code, name: team.name });
           return { ok: true };
         }
 
