@@ -8,7 +8,7 @@ import {
   signSession,
   verifyPin,
 } from '@/lib/auth';
-import { getDbReadOnly, withLock } from '@/lib/local-store';
+import { getDbAsync, withLock } from '@/lib/local-store';
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for') || 'local';
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     if (role === 'judge') {
       const code = String(body.code || '').trim().toUpperCase();
       const pin = String(body.pin || '').trim();
-      const db = getDbReadOnly();
+      const db = await getDbAsync();
       const judge = db.judges.find((j) => j.code.toUpperCase() === code);
       if (!judge || !judge.pin_hash || !verifyPin(pin, judge.pin_hash)) {
         return NextResponse.json({ error: 'Invalid judge code or PIN' }, { status: 401 });
