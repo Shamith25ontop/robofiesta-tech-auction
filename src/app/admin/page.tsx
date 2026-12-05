@@ -101,6 +101,10 @@ export default function AdminConsolePage() {
   const [adjDelta, setAdjDelta] = useState('');
   const [adjNote, setAdjNote] = useState('');
   const [generatedCreds, setGeneratedCreds] = useState<Array<{ name: string; code: string; pin: string }>>([]);
+  const [editingTeamId, setEditingTeamId] = useState<string | null>(null);
+  const [editTeamForm, setEditTeamForm] = useState({ code: '', name: '', leader_name: '', members: '' });
+  const [confirmSaveEditTeam, setConfirmSaveEditTeam] = useState(false);
+  const [confirmDeleteTeamId, setConfirmDeleteTeamId] = useState<string | null>(null);
 
   // Judging
   const [newJudgeName, setNewJudgeName] = useState('');
@@ -145,6 +149,10 @@ export default function AdminConsolePage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...payload }),
     });
+    if (res.status === 401 || res.status === 403) {
+      router.replace('/login?role=admin');
+      return { ok: false, error: 'Session expired' };
+    }
     const data = await res.json();
     if (!res.ok) {
       setToast(`Error: ${data.error}`);
@@ -163,6 +171,10 @@ export default function AdminConsolePage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...payload }),
     });
+    if (res.status === 401 || res.status === 403) {
+      router.replace('/login?role=admin');
+      return { ok: false, error: 'Session expired' };
+    }
     const data = await res.json();
     if (!res.ok) {
       setToast(`Error: ${data.error}`);
@@ -830,36 +842,184 @@ export default function AdminConsolePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-800/70">
-                  {extra.teams.map((t) => (
-                    <tr key={t.id}>
-                      <td className="px-4 py-2.5 font-mono font-bold text-amber-400">{t.code}</td>
-                      <td className="px-4 py-2.5 font-semibold text-white">{t.name}</td>
-                      <td className="px-4 py-2.5 font-mono font-bold">{formatDC(t.balance)}</td>
-                      <td className="px-4 py-2.5">{t.status}</td>
-                      <td className="px-4 py-2.5 flex gap-2">
-                        <button
-                          onClick={async () => {
-                            const r = await callAdmin('regenerate_pin', { team_id: t.id });
-                            if (r.pin) setGeneratedCreds((prev) => [...prev, { name: t.name, code: r.code, pin: r.pin }]);
-                          }}
-                          className="rounded border border-zinc-700 px-2 py-1"
-                        >
-                          New PIN
-                        </button>
-                        <button
-                          onClick={() =>
-                            callAdmin('update_team', {
-                              team_id: t.id,
-                              status: t.status === 'active' ? 'disabled' : 'active',
-                            })
-                          }
-                          className="rounded border border-zinc-700 px-2 py-1"
-                        >
-                          {t.status === 'active' ? 'Disable' : 'Enable'}
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {extra.teams.map((t) => {
+                    const isEditing = editingTeamId === t.id;
+                    const isConfirmingDelete = confirmDeleteTeamId === t.id;
+                    return (
+                      <tr key={t.id}>
+                        <td className="px-4 py-2.5 font-mono font-bold text-amber-400">
+                          {isEditing ? (
+                            <input
+                              type="text"
+                              value={editTeamForm.code}
+                              onChange={(e) =>
+                                setEditTeamForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))
+                              }
+                              className="w-20 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 font-mono text-xs text-white"
+                            />
+                          ) : (
+                            t.code
+                          )}
+                        </td>
+                        <td className="px-4 py-2.5 font-semibold text-white">
+                          {isEditing ? (
+                            <div className="space-y-1.5">
+                              <input
+                                type="text"
+                                value={editTeamForm.name}
+                                onChange={(e) => setEditTeamForm((f) => ({ ...f, name: e.target.value }))}
+                                placeholder="Team name"
+                                className="w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-white"
+                              />
+                              <div className="flex gap-1.5">
+                                <input
+                                  type="text"
+                                  value={editTeamForm.leader_name}
+                                  onChange={(e) =>
+                                    setEditTeamForm((f) => ({ ...f, leader_name: e.target.value }))
+                                  }
+                                  placeholder="Leader"
+                                  className="w-1/2 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-[11px] text-zinc-200"
+                                />
+                                <input
+                                  type="text"
+                                  value={editTeamForm.members}
+                                  onChange={(e) =>
+                                    setEditTeamForm((f) => ({ ...f, members: e.target.value }))
+                                  }
+                                  placeholder="Members"
+                                  className="w-1/2 rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-[11px] text-zinc-200"
+                                />
+                              </div>
+                            </div>
+                          ) : (
+                            <div>
+                              <p>{t.name}</p>
+                              {(t.leader_name || t.members) && (
+                                <p className="text-[11px] font-normal text-zinc-500">
+                                  {t.leader_name}
+                                  {t.leader_name && t.members ? ' · ' : ''}
+                                  {t.members}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-4 py-2.5 font-mono font-bold">{formatDC(t.balance)}</td>
+                        <td className="px-4 py-2.5">{t.status}</td>
+                        <td className="px-4 py-2.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {isEditing ? (
+                              <>
+                                {!confirmSaveEditTeam ? (
+                                  <button
+                                    onClick={() => setConfirmSaveEditTeam(true)}
+                                    className="rounded bg-[#E2D9C8] px-2.5 py-1 text-xs font-semibold text-zinc-950 hover:bg-[#D5CBBA]"
+                                  >
+                                    Save
+                                  </button>
+                                ) : (
+                                  <button
+                                    onClick={async () => {
+                                      const res = await callAdmin('update_team', {
+                                        team_id: t.id,
+                                        code: editTeamForm.code,
+                                        name: editTeamForm.name,
+                                        leader_name: editTeamForm.leader_name,
+                                        members: editTeamForm.members,
+                                      });
+                                      if (res?.ok) {
+                                        setEditingTeamId(null);
+                                        setConfirmSaveEditTeam(false);
+                                      }
+                                    }}
+                                    className="rounded bg-emerald-500 px-2.5 py-1 text-xs font-semibold text-zinc-950 hover:bg-emerald-400"
+                                  >
+                                    Confirm Save
+                                  </button>
+                                )}
+                                <button
+                                  onClick={() => {
+                                    setEditingTeamId(null);
+                                    setConfirmSaveEditTeam(false);
+                                  }}
+                                  className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:text-white"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : isConfirmingDelete ? (
+                              <>
+                                <button
+                                  onClick={async () => {
+                                    await callAdmin('delete_team', { team_id: t.id });
+                                    setConfirmDeleteTeamId(null);
+                                  }}
+                                  className="rounded bg-rose-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-rose-400"
+                                >
+                                  Confirm Delete
+                                </button>
+                                <button
+                                  onClick={() => setConfirmDeleteTeamId(null)}
+                                  className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:text-white"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <button
+                                  onClick={() => {
+                                    setConfirmDeleteTeamId(null);
+                                    setConfirmSaveEditTeam(false);
+                                    setEditingTeamId(t.id);
+                                    setEditTeamForm({
+                                      code: t.code,
+                                      name: t.name,
+                                      leader_name: t.leader_name || '',
+                                      members: t.members || '',
+                                    });
+                                  }}
+                                  className="rounded border border-zinc-700 px-2 py-1 hover:border-zinc-500"
+                                >
+                                  Edit
+                                </button>
+                                <button
+                                  onClick={async () => {
+                                    const r = await callAdmin('regenerate_pin', { team_id: t.id });
+                                    if (r.pin) setGeneratedCreds((prev) => [...prev, { name: t.name, code: r.code, pin: r.pin }]);
+                                  }}
+                                  className="rounded border border-zinc-700 px-2 py-1 hover:border-zinc-500"
+                                >
+                                  New PIN
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    callAdmin('update_team', {
+                                      team_id: t.id,
+                                      status: t.status === 'active' ? 'disabled' : 'active',
+                                    })
+                                  }
+                                  className="rounded border border-zinc-700 px-2 py-1 hover:border-zinc-500"
+                                >
+                                  {t.status === 'active' ? 'Disable' : 'Enable'}
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    setEditingTeamId(null);
+                                    setConfirmDeleteTeamId(t.id);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-rose-300 hover:bg-rose-500/20"
+                                >
+                                  <Trash2 className="h-3 w-3" /> Delete
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
